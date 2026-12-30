@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#141010">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
-/* ================= Riah's Fav's Admin — Version 2.6 ================= */
+/* ================= Riah's Fav's Admin — Version 3.0 ================= */
 :root{
   --ink:#141010;--ink-2:#1F1917;--ink-3:#2A2220;--ink-4:#352B28;--line:rgba(255,243,214,.12);
   --gold:#F7A81B;--orange:#F26522;--red:#E01B12;--blue:#1B4FA8;--blue-lite:#3B79E0;
@@ -121,7 +121,7 @@ label.fl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:up
   font-size:.77rem;font-weight:800;color:var(--muted)}
 .filters button.on{background:var(--grad);border-color:transparent;color:#fff}
 .req{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);margin-top:12px;overflow:hidden;border-left:5px solid var(--red)}
-.req.quoted{border-left-color:var(--blue-lite)}
+.req.accepted{border-left-color:var(--blue-lite)}
 .req.confirmed{border-left-color:var(--ok)}
 .req.completed,.req.declined,.req.cancelled{border-left-color:#5A4F4B;opacity:.72}
 .req-h{padding:14px 16px;cursor:pointer}
@@ -131,7 +131,7 @@ label.fl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:up
 .pill{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px;
   background:var(--ink-3);color:var(--muted);flex:none}
 .pill.p-pending{background:rgba(224,27,18,.2);color:#FF8A80}
-.pill.p-quoted{background:rgba(59,121,224,.2);color:#8FB6F5}
+.pill.p-accepted{background:rgba(59,121,224,.2);color:#8FB6F5}
 .pill.p-confirmed{background:rgba(95,168,111,.2);color:#96D3A3}
 .feetag{font-size:.6rem;font-weight:800;color:var(--gold);background:rgba(247,168,27,.16);
   padding:3px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
@@ -470,8 +470,8 @@ label.fl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:up
 
       <h3 class="title display" style="font-size:1.05rem;margin-top:26px">Your calendar</h3>
       <div class="callegend">
-        <span><i style="background:#E01B12"></i>Needs quote</span>
-        <span><i style="background:#3B79E0"></i>Quoted</span>
+        <span><i style="background:#E01B12"></i>New</span>
+        <span><i style="background:#3B79E0"></i>Accepted</span>
         <span><i style="background:#5FA86F"></i>Confirmed</span>
         <span><i style="background:#5A4F4B"></i>Done</span>
       </div>
@@ -482,69 +482,36 @@ label.fl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:up
     <div id="sec-menu" class="hidden">
       <span class="eyebrow">Menu control</span>
       <h2 class="title display">Your menu</h2>
-      <p class="sub">Changes go live on the order form within seconds of saving.</p>
+      <p class="sub">Everything is priced per item, per pan size. Changes go live on the site within seconds of saving.</p>
 
-      <details class="drop" open>
-        <summary><span class="di">🍗</span><div>Chicken styles<div class="dsub">How you fry it</div></div><span class="dmeta"><span class="dcount" id="styleCount"></span><span class="chev">▸</span></span></summary>
+      <details class="drop">
+        <summary><span class="di">🍱</span><div>Pan sizes<div class="dsub">Names and serving counts</div></div><span class="dmeta"><span class="dcount" id="panCount"></span><span class="chev">▸</span></span></summary>
         <div class="dbody">
-          <p class="sub">These are the two options customers choose between. Edit the wording or add a third if you ever want one.</p>
-          <div id="styleEdit"></div>
-          <label class="fl">Add a style</label>
-          <input class="inp" id="newStyleLabel" placeholder="Name (e.g. Extra Crispy)">
-          <input class="inp" id="newStyleKicker" placeholder="Kicker (e.g. Sauced / No sauce)">
-          <input class="inp" id="newStyleDesc" placeholder="One-line description">
-          <button class="btn secondary" onclick="addStyle()">+ Add style</button>
-          <button class="btn" onclick="saveList('styles','styleStatus')">Save styles</button>
-          <div class="status" id="styleStatus"></div>
-        </div>
-      </details>
-
-      <details class="drop" open>
-        <summary><span class="di">🍱</span><div>Pan sizes &amp; prices<div class="dsub">What a pan costs</div></div><span class="dmeta"><span class="dcount" id="panCount"></span><span class="chev">▸</span></span></summary>
-        <div class="dbody">
-          <p class="sub">Catering is priced by the pan, not per guest. These prices apply to the chicken; each side carries its own prices below.</p>
+          <p class="sub">Sizes carry servings only — prices live on each item below.</p>
           <div id="panEdit"></div>
-          <label class="fl">Add a pan size</label>
-          <input class="inp" id="newPanLabel" placeholder="Name (e.g. Quarter pan)">
-          <div class="row2">
-            <input class="inp" id="newPanPrice" inputmode="decimal" placeholder="Price">
-            <input class="inp" id="newPanServes" placeholder="Feeds about…">
-          </div>
-          <button class="btn secondary" onclick="addPan()">+ Add pan size</button>
-          <button class="btn" onclick="saveList('pans','panStatus')">Save pan prices</button>
+          <button class="btn" onclick="saveList('pans','panStatus')">Save pan sizes</button>
           <div class="status" id="panStatus"></div>
         </div>
       </details>
 
-      <details class="drop">
-        <summary><span class="di">🍚</span><div>Sides<div class="dsub">What comes alongside</div></div><span class="dmeta"><span class="dcount" id="sideCount"></span><span class="chev">▸</span></span></summary>
-        <div class="dbody">
-          <p class="sub">Each side is priced by the pan too. Leave a price blank and that pan size simply isn't offered for that side. Leave the whole list empty and the sides section stays hidden on the site.</p>
-          <div id="sideEdit"></div>
-          <label class="fl">Add a side</label>
-          <input class="inp" id="newSide" placeholder="Name (e.g. Steamed Rice)">
-          <button class="btn secondary" onclick="addSide()">+ Add side</button>
-          <button class="btn" onclick="saveList('sides','sideStatus')">Save sides</button>
-          <div class="status" id="sideStatus"></div>
-        </div>
-      </details>
+      <div id="catEditors"></div>
 
       <details class="drop">
-        <summary><span class="di">➕</span><div>Add-ons<div class="dsub">Extras with their own price</div></div><span class="dmeta"><span class="dcount" id="addonCount"></span><span class="chev">▸</span></span></summary>
+        <summary><span class="di">🫙</span><div>Bottled sauces<div class="dsub">Sold by the bottle, not the pan</div></div><span class="dmeta"><span class="dcount" id="bottleCount"></span><span class="chev">▸</span></span></summary>
         <div class="dbody">
-          <div id="addonEdit"></div>
-          <label class="fl">New add-on</label>
-          <input class="inp" id="newAddon" placeholder="Name">
-          <input class="inp" id="newAddonPrice" inputmode="decimal" placeholder="Price">
-          <div class="hint">Flat price. Per-guest pricing was removed along with the guest count.</div>
-          <button class="btn secondary" onclick="addAddon()">+ Add add-on</button>
-          <button class="btn" onclick="saveList('addons','addonStatus')">Save add-ons</button>
-          <div class="status" id="addonStatus"></div>
+          <div id="bottleEdit"></div>
+          <label class="fl">Add a bottled sauce</label>
+          <div class="row2">
+            <input class="inp" id="newBottle" placeholder="Name">
+            <input class="inp" id="newBottlePrice" inputmode="decimal" placeholder="Price">
+          </div>
+          <button class="btn secondary" onclick="addBottle()">+ Add sauce</button>
+          <button class="btn" onclick="saveList('bottles','bottleStatus')">Save sauces</button>
+          <div class="status" id="bottleStatus"></div>
         </div>
       </details>
     </div>
 
-    <!-- ============ GALLERY ============ -->
     <div id="sec-gallery" class="hidden">
       <span class="eyebrow">Photos</span>
       <h2 class="title display">Gallery</h2>
@@ -806,8 +773,8 @@ label.fl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:up
 </div>
 
 <script>
-/* ================= Riah's Fav's Admin — Version 2.6 ================= */
-var RF_VERSION = '2.6';
+/* ================= Riah's Fav's Admin — Version 3.0 ================= */
+var RF_VERSION = '3.0';
 var dynImport = new Function('u','return import(u)');
 
 /* ---------------------------------------------------------------
@@ -831,7 +798,7 @@ var sched=null, policy={depositPercent:50,payInFullUnder:0}, business={}, cause=
 var hero={ kind:'none', img:null, reelId:null, frame:{w:320,h:320,y:0}, film:{url:null,poster:null,scrim:55,height:78,y:50} };
 var heroDraft=null;   // edits live here until Save; Cancel drops it
 var evDayRows=[];     // [{dateISO,startTime,endTime}] for the open event
-var menu={ styles:[], pans:[], sides:[], addons:[] };
+var menu={ pans:[], cats:[], items:[], bottles:[] };
 var filter='pending';
 
 /* Starting structure for a brand-new database.
@@ -842,20 +809,40 @@ var STARTER = {
     blockedDates:[],
     timeWindows:['11am – 1pm','1pm – 3pm','4pm – 6pm','6pm – 8pm','Late night'] },
   policy: { depositPercent:50, payInFullUnder:0 },
-  styles: [
-    { id:'sauced', label:'Original Korean Style', kicker:'Sauced',   desc:'Our original, tossed in sauce and served hot.', active:true },
-    { id:'plain',  label:'Original',              kicker:'No sauce', desc:'Same chicken, no sauce. Crispy straight through.', active:true }
-  ],
-  /* Catering is priced BY THE PAN. These two are real prices, given by the owner. */
+  /* Pan sizes carry SERVINGS only — every item prices its own half and full. */
   pans: [
-    { id:'half', label:'Half pan', price:85,  serves:'Feeds 8–10 as the main, 12–15 alongside sides',  active:true },
-    { id:'full', label:'Full pan', price:140, serves:'Feeds 15–20 as the main, 25–30 alongside sides', active:true }
+    { id:'half', label:'Half pan', serves:'20–25 servings', active:true },
+    { id:'full', label:'Full pan', serves:'40–45 servings', active:true }
   ],
-  sides: [], addons: [],
+  cats: [
+    { id:'meats',    label:'Meats & Island Favorites', icon:'🍗' },
+    { id:'sides',    label:'Sides & Salads',           icon:'🥗' },
+    { id:'desserts', label:'Signature Desserts',       icon:'🍰' }
+  ],
+  items: [
+    { id:'kofc_plain', label:'KoFC — No Sauce',        cat:'meats', prices:{half:90,  full:150}, active:true },
+    { id:'kofc_sig',   label:'KoFC — Signature Sauce', cat:'meats', prices:{half:95,  full:170}, active:true },
+    { id:'katsu',      label:'Chicken Katsu',          cat:'meats', prices:{half:80,  full:160}, active:true },
+    { id:'teri_beef',  label:'Teriyaki Beef',          cat:'meats', prices:{half:120, full:230}, active:true },
+    { id:'haw_bbq',    label:'Hawaiian BBQ Chicken',   cat:'meats', prices:{half:80,  full:160}, active:true },
+    { id:'kalua',      label:'Kalua Pork',             cat:'meats', prices:{half:75,  full:140}, active:true },
+    { id:'sapasui_pb', label:'Sapasui (Pork Belly)',   cat:'meats', prices:{half:70,  full:140}, active:true },
+    { id:'sapasui_ch', label:'Sapasui (Chicken)',      cat:'meats', prices:{half:65,  full:130}, active:true },
+    { id:'mac_salad',  label:'Macaroni Salad',         cat:'sides', prices:{half:40,  full:70},  active:true },
+    { id:'pot_salad',  label:'Potato Salad',           cat:'sides', prices:{half:45,  full:80},  active:true },
+    { id:'rice',       label:'White Rice',             cat:'sides', prices:{half:30,  full:50},  active:true },
+    { id:'green_salad',label:'Green Salad w/ House Dressing', cat:'sides', prices:{half:35, full:65}, active:true },
+    { id:'banana_pie', label:'Riah’s Banana Cream Pie',cat:'desserts', prices:{half:35, full:65}, active:true },
+    { id:'chantilly',  label:'Chantilly Banana Cake',  cat:'desserts', prices:{half:35, full:65}, active:true }
+  ],
+  bottles: [
+    { id:'kofc_sauce', label:'Korean Fried Chicken Sauce', price:8.50, active:true },
+    { id:'teri_sauce', label:'Teriyaki Sauce',             price:8.00, active:true }
+  ],
   business: {
-    tagline:'Fried fresh for your party, office lunch, wedding or fundraiser.',
+    tagline:'Korean fried chicken and island favorites, by the pan.',
     serviceArea:'Salt Lake County, Davis County, and parts of Utah County.',
-    instagram:null, tiktok:null, facebook:null, phone:null, email:null
+    instagram:null, tiktok:null, facebook:null, phone:'801-215-9239', email:null
   },
   cause: { active:false, heading:'Why we do this', body:'', linkLabel:'', linkUrl:'' }
 };
@@ -916,17 +903,17 @@ async function startAdmin(user){
   var p=await Promise.all([
     getDoc('settings','schedule'), getDoc('settings','policy'), getDoc('settings','business'), getDoc('settings','cause'),
     getDoc('settings','hero'),
-    getDoc('menu','styles'), getDoc('menu','pans'), getDoc('menu','sides'), getDoc('menu','addons')
+    getDoc('menu','pans'), getDoc('menu','items'), getDoc('menu','bottles'), getDoc('menu','cats')
   ]);
   sched   = Object.assign({}, STARTER.schedule, p[0]||{});
   policy  = Object.assign({}, STARTER.policy,  p[1]||{});
   business= Object.assign({}, STARTER.business, p[2]||{});
   cause   = Object.assign({}, STARTER.cause,   p[3]||{});
   hero          = Object.assign({ kind:'none', img:null, reelId:null, frame:{w:320,h:320,y:0}, film:{url:null,poster:null,scrim:55,height:78,y:50} }, p[4]||{});
-  menu.styles   = (p[5]&&p[5].list) || STARTER.styles.slice();
-  menu.pans     = (p[6]&&p[6].list && p[6].list.length) ? p[6].list : STARTER.pans.slice();
-  menu.sides    = (p[7]&&p[7].list) || [];
-  menu.addons   = (p[8]&&p[8].list) || [];
+  menu.pans    = (p[5]&&p[5].list&&p[5].list.length) ? p[5].list : STARTER.pans.slice();
+  menu.items   = (p[6]&&p[6].list&&p[6].list.length) ? p[6].list : STARTER.items.slice();
+  menu.bottles = (p[7]&&p[7].list) || STARTER.bottles.slice();
+  menu.cats    = (p[8]&&p[8].list&&p[8].list.length) ? p[8].list : STARTER.cats.slice();
 
   renderSched(); renderTw(); renderMenuEditors(); renderSettings(); renderHeroSummary();
   await refreshWeeks();
@@ -981,16 +968,16 @@ function renderHome(){
   $('homeWeekBadge').innerHTML=bookedNow+' / '+(sched.weeklyCapacity||3)+'<br>this week';
 
   var att=$('homeAttention'); att.innerHTML='';
-  var pending=REQS.filter(function(r){return r.status==='pending';});
-  var quoted =REQS.filter(function(r){return r.status==='quoted';});
+  var pending=REQS.filter(function(r){return normStatus(r)==='pending';});
+  var quoted =REQS.filter(function(r){return normStatus(r)==='accepted';});
   var todayISO=isoD(new Date());
   var todayJobs=REQS.filter(function(r){ return r.dayISO===todayISO && (r.status==='confirmed'||r.status==='quoted'); });
   var nextEv=upcomingEvents()[0];
 
-  if(pending.length) att.appendChild(attCard('🔴',pending.length+' request'+(pending.length===1?'':'s')+' need a quote',
-    'Oldest: '+(pending[0].name||'—')+' · '+(pending[0].dayLabel||''),'Open requests',function(){ filter='pending'; renderFilters(); renderList(); navTo('inbox'); }));
-  if(quoted.length) att.appendChild(attCard('⏳',quoted.length+' quote'+(quoted.length===1?'':'s')+' waiting on a deposit',
-    'Follow up if it’s been a couple of days.','See quoted',function(){ filter='quoted'; renderFilters(); renderList(); navTo('inbox'); }));
+  if(pending.length) att.appendChild(attCard('🔴',pending.length+' new order'+(pending.length===1?'':'s')+' to accept',
+    'Oldest: '+(pending[0].name||'—')+' · '+(pending[0].dayLabel||''),'Open orders',function(){ filter='pending'; renderFilters(); renderList(); navTo('inbox'); }));
+  if(quoted.length) att.appendChild(attCard('⏳',quoted.length+' accepted order'+(quoted.length===1?'':'s')+' waiting on a deposit',
+    'Follow up if it’s been a couple of days.','See accepted',function(){ filter='accepted'; renderFilters(); renderList(); navTo('inbox'); }));
   if(todayJobs.length) att.appendChild(attCard('🍗',todayJobs.length+' job'+(todayJobs.length===1?'':'s')+' today',
     todayJobs.map(function(r){return r.name+' · '+(r.window||'');}).join(' · '),'Open',function(){ navTo('inbox'); }));
   if(!menu.pans.length) att.appendChild(attCard('💲','No pan prices set',
@@ -1021,7 +1008,7 @@ function renderHome(){
     el.appendChild(d);
   });
 }
-function statusDot(s){ return s==='pending'?'🔴':s==='quoted'?'🔵':s==='confirmed'?'🟢':'⚪'; }
+function statusDot(s){ return s==='pending'?'🔴':(s==='quoted'||s==='accepted')?'🔵':s==='confirmed'?'🟢':'⚪'; }
 function hq(v,k){ return '<div class="hq"><div class="hq-v">'+esc(v)+'</div><div class="hq-k">'+esc(k)+'</div></div>'; }
 function attCard(icon,title,desc,actLabel,fn){
   var d=document.createElement('div'); d.className='att';
@@ -1032,11 +1019,14 @@ function attCard(icon,title,desc,actLabel,fn){
 }
 
 /* ================= REQUESTS ================= */
-var STATUSES=[['pending','Need quote'],['quoted','Quoted'],['confirmed','Confirmed'],['completed','Done'],['declined','Declined'],['cancelled','Cancelled'],['all','All']];
+/* 'quoted' was the old name for this step. Records already carry it, so it
+   maps onto 'accepted' for display and filtering rather than being migrated. */
+var STATUSES=[['pending','New'],['accepted','Accepted'],['confirmed','Confirmed'],['completed','Done'],['declined','Declined'],['cancelled','Cancelled'],['all','All']];
+function normStatus(r){ return r.status==='quoted' ? 'accepted' : (r.status||'pending'); }
 function renderFilters(){
   var el=$('filters'); el.innerHTML='';
   STATUSES.forEach(function(s){
-    var n=s[0]==='all'?REQS.length:REQS.filter(function(r){return r.status===s[0];}).length;
+    var n=s[0]==='all'?REQS.length:REQS.filter(function(r){return normStatus(r)===s[0];}).length;
     var b=document.createElement('button');
     b.className=filter===s[0]?'on':''; b.textContent=s[1]+(n?' '+n:'');
     b.onclick=function(){ filter=s[0]; renderFilters(); renderList(); };
@@ -1045,7 +1035,7 @@ function renderFilters(){
 }
 function renderList(){
   var el=$('reqList'); el.innerHTML='';
-  var list=filter==='all'?REQS.slice():REQS.filter(function(r){return r.status===filter;});
+  var list=filter==='all'?REQS.slice():REQS.filter(function(r){return normStatus(r)===filter;});
   if(!list.length){ el.innerHTML='<div class="card"><div class="sub">Nothing here.</div></div>'; return; }
   list.forEach(function(r){ el.appendChild(reqCard(r)); });
 }
@@ -1059,7 +1049,7 @@ function reqCard(r){
     '<div class="req-m">'+esc(r.dayLabel||'')+' · '+esc(r.window||'')+'</div>'+
     '<div class="req-m">'+esc(reqPans(r))+' · '+esc(r.serviceLabel||'')+
       (r.serviceFee?'<span class="feetag">+ fee</span>':'')+'</div>'+
-    '</div><span class="pill p-'+esc(r.status||'pending')+'">'+esc(r.status||'pending')+'</span></div>';
+    '</div><span class="pill p-'+esc(normStatus(r))+'">'+esc(normStatus(r))+'</span></div>';
   head.onclick=function(){ c.classList.toggle('open'); };
   c.appendChild(head);
 
@@ -1079,15 +1069,16 @@ function reqCard(r){
 
   var acts=document.createElement('div'); acts.className='actions';
   if(r.phone) acts.appendChild(link('a-ghost','📞 Call','tel:'+phoneLink(r.phone)));
-  if(r.status==='pending'){
-    acts.appendChild(btn('a-go','💲 Quote',function(){ openQuote(r); }));
+  var st=normStatus(r);
+  if(st==='pending'){
+    acts.appendChild(btn('a-go','✅ Accept',function(){ openQuote(r); }));
     acts.appendChild(btn('a-warn','Decline',function(){ setStatus(r,'declined'); }));
-  }else if(r.status==='quoted'){
-    acts.appendChild(link('a-soft','💬 Text quote',smsHref(r,quoteMsg(r))));
+  }else if(st==='accepted'){
+    acts.appendChild(link('a-soft','💬 Text them',smsHref(r,quoteMsg(r))));
     acts.appendChild(btn('a-ok','✅ Deposit in',function(){ confirmPaid(r); }));
-    acts.appendChild(btn('a-soft','Re-quote',function(){ openQuote(r); }));
+    acts.appendChild(btn('a-soft','Edit total',function(){ openQuote(r); }));
     acts.appendChild(btn('a-warn','Cancel',function(){ cancelOrder(r); }));
-  }else if(r.status==='confirmed'){
+  }else if(st==='confirmed'){
     acts.appendChild(link('a-soft','💬 Day-of text',smsHref(r,readyMsg(r))));
     acts.appendChild(btn('a-ok','🏁 Mark done',function(){ setStatus(r,'completed'); }));
     acts.appendChild(btn('a-warn','Cancel',function(){ cancelOrder(r); }));
@@ -1134,7 +1125,7 @@ function depositFor(total){
 }
 function quoteMsg(r){
   var total=(r.quote||0)+(r.travelFee||0), dep=depositFor(total);
-  return "Hi "+firstName(r)+"! Riah's Fav's here 🍗 Your "+(r.dayLabel||'')+" catering comes to "+money(total)+
+  return "Hi "+firstName(r)+"! Riah's Fav's here 🍗 You're booked in for "+(r.dayLabel||'')+". Your total is "+money(total)+
     " for "+reqPans(r)+(r.travelFee?" (travel included)":"")+". "+
     (dep>=total ? "Paid in full to lock the date: "+money(dep)+"." : "A "+money(dep)+" deposit locks your date, balance due the day of.")+
     " Let me know and I'll send payment info!";
@@ -1147,18 +1138,23 @@ function readyMsg(r){
 var quoteFor=null;
 function openQuote(r){
   quoteFor=r;
-  var suggested=r.estimate || 0;
+  /* The menu has firm prices, so the order's own total is the answer unless
+     travel or on-site serving changes it. Prefill rather than ask again. */
+  var base = r.quote || r.estimate || 0;
   $('qBody').innerHTML=
-    '<div class="card"><div class="sub">'+esc(r.name)+' · '+esc(r.dayLabel||'')+'</div>'+
-    '<div class="detail"><span>Order</span><span>'+esc(reqPans(r))+'</span></div>'+
-    '<div class="detail"><span>Service</span><span>'+esc(r.serviceLabel||'—')+'</span></div>'+
-    (r.serviceFee?'<div class="feewarn">💵 They chose <b>'+esc(r.serviceLabel)+'</b>. The on-site fee is not in their estimate — add it to the total below, or to the travel/setup field.</div>':'')+
-    '<div class="detail"><span>Their estimate</span><span>'+(r.estimate?money(r.estimate):'none — you quote it')+'</span></div></div>'+
-    '<label class="fl">Food + service total ($)</label><input class="inp" id="qAmt" inputmode="decimal" value="'+(r.quote||(suggested?Math.round(suggested):''))+'" placeholder="0">'+
+    '<div class="card"><div class="sub">'+esc(r.name)+' · '+esc(r.dayLabel||'')+' · '+esc(r.window||'')+'</div>'+
+    orderLinesHtml(r)+
+    '<div class="detail"><span>Order total</span><span><b>'+money(r.estimate||0)+'</b></span></div>'+
+    '<div class="detail"><span>Service</span><span>'+esc(r.serviceLabel||'—')+'</span></div></div>'+
+    (r.serviceFee?'<div class="feewarn">💵 They chose <b>'+esc(r.serviceLabel)+'</b>. The on-site fee is not in their total — put it in the travel field below.</div>':'')+
+    '<label class="fl">Food total ($)</label>'+
+    '<input class="inp" id="qAmt" inputmode="decimal" value="'+(base||'')+'">'+
+    '<div class="hint">Prefilled from the menu. Change it only if you agreed something different.</div>'+
     '<label class="fl">Travel'+(r.serviceFee?' / on-site':'')+' fee ($)</label>'+
     '<input class="inp" id="qFee" inputmode="decimal" value="'+(r.travelFee||'')+'" placeholder="0">'+
     '<div class="card" id="qPreview"></div>'+
-    '<button class="btn" onclick="saveQuote()">Save quote</button><div class="status" id="qStatus"></div>';
+    '<button class="btn" onclick="saveQuote()">Accept this order</button>'+
+    '<div class="status" id="qStatus"></div>';
   ['qAmt','qFee'].forEach(function(id){ $(id).oninput=qPreview; });
   qPreview();
   $('qVeil').classList.add('show'); $('qSheet').classList.add('show');
@@ -1175,8 +1171,8 @@ async function saveQuote(){
   var a=parseFloat($('qAmt').value)||0, f=parseFloat($('qFee').value)||0;
   if(a<=0){ err('qStatus','enter a total above $0'); return; }
   try{
-    await FS.updateDoc(FS.doc(db,'requests',r.id),{status:'quoted',quote:a,travelFee:f||null,quotedAt:FS.serverTimestamp()});
-    ok('qStatus','Saved ✓ — text them the quote from the request card');
+    await FS.updateDoc(FS.doc(db,'requests',r.id),{status:'accepted',quote:a,travelFee:f||null,acceptedAt:FS.serverTimestamp()});
+    ok('qStatus','Accepted ✓ — text them the total from the order card');
     setTimeout(closeQuote,900);
   }catch(e){ err('qStatus',e); }
 }
@@ -1764,131 +1760,125 @@ function renderCalendar(){
     el.appendChild(box);
   }
 }
-function colorFor(s){ return s==='pending'?'#E01B12':s==='quoted'?'#3B79E0':s==='confirmed'?'#5FA86F':'#5A4F4B'; }
+function colorFor(s){ return s==='pending'?'#E01B12':(s==='quoted'||s==='accepted')?'#3B79E0':s==='confirmed'?'#5FA86F':'#5A4F4B'; }
 
 /* ================= MENU EDITORS ================= */
-function renderMenuEditors(){
-  renderStyleEdit(); renderPanEdit(); renderSideEdit(); renderAddonEdit();
-}
-function renderStyleEdit(){
-  var el=$('styleEdit'); el.innerHTML='';
-  $('styleCount').textContent=menu.styles.length+' styles';
-  menu.styles.forEach(function(s,i){
-    var r=document.createElement('div'); r.className='lrow';
-    r.innerHTML='<div class="ln">'+esc(s.label)+'<div class="lm">'+esc(s.kicker||'')+(s.desc?' · '+esc(s.desc):'')+'</div></div>';
-    var t=document.createElement('div'); t.className='tgl'+(s.active!==false?' on':''); t.innerHTML='<i></i>';
-    t.onclick=function(){ s.active=(s.active===false); renderStyleEdit(); };
-    var x=document.createElement('button'); x.className='xbtn'; x.textContent='✕';
-    x.onclick=function(){ if(confirm('Remove "'+s.label+'"?')){ menu.styles.splice(i,1); renderStyleEdit(); } };
-    r.appendChild(t); r.appendChild(x); el.appendChild(r);
-  });
-}
-function addStyle(){
-  var v=$('newStyleLabel').value.trim(); if(!v) return;
-  menu.styles.push({ id:slug(v), label:v, kicker:$('newStyleKicker').value.trim()||'', desc:$('newStyleDesc').value.trim()||'', active:true });
-  $('newStyleLabel').value=''; $('newStyleKicker').value=''; $('newStyleDesc').value='';
-  renderStyleEdit();
-}
+function renderMenuEditors(){ renderPanEdit(); renderCatEditors(); renderBottleEdit(); }
+
 function renderPanEdit(){
   var el=$('panEdit'); el.innerHTML='';
   $('panCount').textContent=menu.pans.length+' sizes';
   menu.pans.forEach(function(p,i){
     var row=document.createElement('div'); row.className='paned';
-    row.innerHTML='<div class="paned-h"><b>'+esc(p.label)+'</b></div>';
     var lab=document.createElement('input'); lab.className='inp'; lab.value=p.label||''; lab.placeholder='Name';
-    var pr=document.createElement('input'); pr.className='inp'; pr.inputMode='decimal'; pr.value=p.price||''; pr.placeholder='Price';
-    var sv=document.createElement('input'); sv.className='inp'; sv.value=p.serves||''; sv.placeholder='Feeds about…';
+    var sv=document.createElement('input');  sv.className='inp';  sv.value=p.serves||''; sv.placeholder='e.g. 20–25 servings';
     lab.oninput=function(){ p.label=lab.value; };
-    pr.oninput =function(){ p.price=parseFloat(pr.value)||0; };
     sv.oninput =function(){ p.serves=sv.value; };
-    var grid=document.createElement('div'); grid.className='row2'; grid.appendChild(pr); grid.appendChild(sv);
-    row.appendChild(lab); row.appendChild(grid);
+    row.appendChild(lab); row.appendChild(sv);
     var foot=document.createElement('div'); foot.className='paned-f';
     var t=document.createElement('div'); t.className='tgl'+(p.active!==false?' on':''); t.innerHTML='<i></i>';
     t.onclick=function(){ p.active=(p.active===false); renderPanEdit(); };
-    var x=document.createElement('button'); x.className='xbtn'; x.textContent='✕ remove';
-    x.onclick=function(){ if(confirm('Remove "'+p.label+'"? Orders already placed keep their record.')){ menu.pans.splice(i,1); renderPanEdit(); } };
-    foot.appendChild(t); foot.appendChild(x);
-    row.appendChild(foot);
-    el.appendChild(row);
+    foot.appendChild(t);
+    row.appendChild(foot); el.appendChild(row);
   });
-  if(!menu.pans.length) el.innerHTML='<div class="sub">No pan sizes. The site will say pricing is on request.</div>';
-}
-function addPan(){
-  var v=$('newPanLabel').value.trim(); if(!v) return;
-  var p=parseFloat($('newPanPrice').value);
-  if(isNaN(p)){ err('panStatus','add a price'); return; }
-  menu.pans.push({ id:slug(v), label:v, price:p, serves:$('newPanServes').value.trim()||'', active:true });
-  $('newPanLabel').value=''; $('newPanPrice').value=''; $('newPanServes').value='';
-  renderPanEdit();
 }
 
-/* Each side carries a price PER PAN SIZE. A blank price means that size
-   simply isn't offered for that side, and the site hides it. */
-function renderSideEdit(){
-  var el=$('sideEdit'); el.innerHTML='';
-  $('sideCount').textContent=menu.sides.length?menu.sides.length+' sides':'none';
-  if(!menu.sides.length){ el.innerHTML='<div class="sub">Empty — the sides section is hidden on the site.</div>'; return; }
-  menu.sides.forEach(function(sd,i){
-    if(!sd.prices) sd.prices={};
-    var row=document.createElement('div'); row.className='paned';
-    row.innerHTML='<div class="paned-h"><b>'+esc(sd.label)+'</b></div>';
-    var grid=document.createElement('div'); grid.className='row2';
-    menu.pans.forEach(function(p){
-      var wrap=document.createElement('div');
-      wrap.innerHTML='<label class="fl" style="margin-top:0">'+esc(p.label)+' price</label>';
-      var inp=document.createElement('input'); inp.className='inp'; inp.inputMode='decimal';
-      inp.value=sd.prices[p.id]||''; inp.placeholder='—';
-      inp.oninput=function(){
-        var v=parseFloat(inp.value);
-        if(isNaN(v)||v<=0) delete sd.prices[p.id]; else sd.prices[p.id]=v;
-        renderSideEdit();
-      };
-      wrap.appendChild(inp); grid.appendChild(wrap);
-    });
-    row.appendChild(grid);
-    // A side with no price anywhere can't be ordered, so it stays off the site.
-    if(!menu.pans.some(function(p){ return (sd.prices||{})[p.id]>0; })){
-      var warn=document.createElement('div'); warn.className='sidewarn';
-      warn.textContent='No price set — this side stays hidden on the site until one pan size has a price.';
+/* One editor per category, so the admin mirrors the printed menu's shape. */
+function renderCatEditors(){
+  var host=$('catEditors'); host.innerHTML='';
+  menu.cats.forEach(function(c){
+    var mine=menu.items.filter(function(it){ return it.cat===c.id; });
+    var d=document.createElement('details'); d.className='drop';
+    d.innerHTML='<summary><span class="di">'+esc(c.icon||'🍽️')+'</span><div>'+esc(c.label)+
+      '<div class="dsub">Half and full pan price per item</div></div>'+
+      '<span class="dmeta"><span class="dcount">'+mine.length+' items</span><span class="chev">▸</span></span></summary>';
+    var body=document.createElement('div'); body.className='dbody';
+
+    mine.forEach(function(it){
+      var row=document.createElement('div'); row.className='paned';
+      var lab=document.createElement('input'); lab.className='inp'; lab.value=it.label||''; lab.placeholder='Item name';
+      lab.oninput=function(){ it.label=lab.value; };
+      row.appendChild(lab);
+      var grid=document.createElement('div'); grid.className='row2';
+      if(!it.prices) it.prices={};
+      menu.pans.forEach(function(p){
+        var w=document.createElement('div');
+        w.innerHTML='<label class="fl" style="margin-top:0">'+esc(p.label)+'</label>';
+        var inp=document.createElement('input'); inp.className='inp'; inp.inputMode='decimal';
+        inp.value=it.prices[p.id]||''; inp.placeholder='—';
+        inp.oninput=function(){
+          var v=parseFloat(inp.value);
+          if(isNaN(v)||v<=0) delete it.prices[p.id]; else it.prices[p.id]=v;
+          paintItemWarn(row,it);
+        };
+        w.appendChild(inp); grid.appendChild(w);
+      });
+      row.appendChild(grid);
+      var warn=document.createElement('div'); warn.className='sidewarn'; warn.style.display='none';
+      warn.textContent='No price set — this item stays hidden on the site until one pan size has a price.';
       row.appendChild(warn);
-    }
-    var foot=document.createElement('div'); foot.className='paned-f';
-    var t=document.createElement('div'); t.className='tgl'+(sd.active!==false?' on':''); t.innerHTML='<i></i>';
-    t.onclick=function(){ sd.active=(sd.active===false); renderSideEdit(); };
-    var x=document.createElement('button'); x.className='xbtn'; x.textContent='✕ remove';
-    x.onclick=function(){ if(confirm('Remove "'+sd.label+'"?')){ menu.sides.splice(i,1); renderSideEdit(); } };
-    foot.appendChild(t); foot.appendChild(x);
-    row.appendChild(foot);
-    el.appendChild(row);
+      var foot=document.createElement('div'); foot.className='paned-f';
+      var t=document.createElement('div'); t.className='tgl'+(it.active!==false?' on':''); t.innerHTML='<i></i>';
+      t.onclick=function(){ it.active=(it.active===false); renderCatEditors(); };
+      var x=document.createElement('button'); x.className='xbtn'; x.textContent='✕ remove';
+      x.onclick=function(){
+        if(confirm('Remove "'+it.label+'"? Orders already placed keep their record.')){
+          menu.items=menu.items.filter(function(y){ return y!==it; }); renderCatEditors();
+        }
+      };
+      foot.appendChild(t); foot.appendChild(x);
+      row.appendChild(foot);
+      paintItemWarn(row,it);
+      body.appendChild(row);
+    });
+
+    var nl=document.createElement('input'); nl.className='inp'; nl.placeholder='New item name';
+    var add=document.createElement('button'); add.className='btn secondary'; add.textContent='+ Add to '+c.label;
+    add.onclick=function(){
+      var v=nl.value.trim(); if(!v) return;
+      menu.items.push({ id:slug(v)+'_'+Date.now().toString(36).slice(-3), label:v, cat:c.id, prices:{}, active:true });
+      renderCatEditors();
+    };
+    var lbl=document.createElement('label'); lbl.className='fl'; lbl.textContent='Add an item';
+    body.appendChild(lbl); body.appendChild(nl); body.appendChild(add);
+
+    var save=document.createElement('button'); save.className='btn'; save.textContent='Save '+c.label;
+    save.onclick=function(){ saveList('items','itemStatus'); };
+    body.appendChild(save);
+    var st=document.createElement('div'); st.className='status'; st.id='itemStatus';
+    body.appendChild(st);
+
+    d.appendChild(body); host.appendChild(d);
   });
 }
-function addSide(){
-  var v=$('newSide').value.trim(); if(!v) return;
-  menu.sides.push({ id:slug(v), label:v, prices:{}, active:true });
-  $('newSide').value=''; renderSideEdit();
+function paintItemWarn(row,it){
+  var w=row.querySelector('.sidewarn'); if(!w) return;
+  var priced=menu.pans.some(function(p){ return (it.prices||{})[p.id]>0; });
+  w.style.display = priced ? 'none' : 'block';
 }
-function renderAddonEdit(){
-  var el=$('addonEdit'); el.innerHTML='';
-  $('addonCount').textContent=menu.addons.length?menu.addons.length+' items':'none';
-  if(!menu.addons.length){ el.innerHTML='<div class="sub">Empty — this section is hidden on the site.</div>'; return; }
-  menu.addons.forEach(function(a,i){
+
+function renderBottleEdit(){
+  var el=$('bottleEdit'); el.innerHTML='';
+  $('bottleCount').textContent=menu.bottles.length?menu.bottles.length+' sauces':'none';
+  if(!menu.bottles.length){ el.innerHTML='<div class="sub">Empty — the bottled sauces section is hidden on the site.</div>'; return; }
+  menu.bottles.forEach(function(b,i){
     var r=document.createElement('div'); r.className='lrow';
-    r.innerHTML='<div class="ln">'+esc(a.label)+'<div class="lm">'+money(a.price)+' flat</div></div>';
-    var t=document.createElement('div'); t.className='tgl'+(a.active!==false?' on':''); t.innerHTML='<i></i>';
-    t.onclick=function(){ a.active=(a.active===false); renderAddonEdit(); };
-    var b=document.createElement('button'); b.className='xbtn'; b.textContent='✕';
-    b.onclick=function(){ if(confirm('Remove "'+a.label+'"?')){ menu.addons.splice(i,1); renderAddonEdit(); } };
-    r.appendChild(t); r.appendChild(b); el.appendChild(r);
+    r.innerHTML='<div class="ln">'+esc(b.label)+'<div class="lm">'+money(b.price)+' each</div></div>';
+    var t=document.createElement('div'); t.className='tgl'+(b.active!==false?' on':''); t.innerHTML='<i></i>';
+    t.onclick=function(){ b.active=(b.active===false); renderBottleEdit(); };
+    var x=document.createElement('button'); x.className='xbtn'; x.textContent='✕';
+    x.onclick=function(){ if(confirm('Remove "'+b.label+'"?')){ menu.bottles.splice(i,1); renderBottleEdit(); } };
+    r.appendChild(t); r.appendChild(x); el.appendChild(r);
   });
 }
-function addAddon(){
-  var v=$('newAddon').value.trim(); if(!v) return;
-  var p=parseFloat($('newAddonPrice').value);
-  if(isNaN(p)){ err('addonStatus','add a price'); return; }
-  menu.addons.push({id:slug(v),label:v,price:p,active:true});
-  $('newAddon').value=''; $('newAddonPrice').value=''; renderAddonEdit();
+function addBottle(){
+  var v=$('newBottle').value.trim(); if(!v) return;
+  var p=parseFloat($('newBottlePrice').value);
+  if(isNaN(p)){ err('bottleStatus','add a price'); return; }
+  menu.bottles.push({ id:slug(v), label:v, price:p, active:true });
+  $('newBottle').value=''; $('newBottlePrice').value=''; renderBottleEdit();
 }
+
 async function saveList(key,statusId){
   try{
     await FS.setDoc(FS.doc(db,'menu',key),{list:menu[key],updatedAt:FS.serverTimestamp()});
@@ -2085,13 +2075,17 @@ async function seedAll(){
     await FS.setDoc(FS.doc(db,'settings','schedule'),Object.assign({},STARTER.schedule,{updatedAt:FS.serverTimestamp()}));
     await FS.setDoc(FS.doc(db,'settings','policy'),  Object.assign({},STARTER.policy,  {updatedAt:FS.serverTimestamp()}));
     await FS.setDoc(FS.doc(db,'settings','business'),Object.assign({},STARTER.business,{updatedAt:FS.serverTimestamp()}),{merge:true});
-    await FS.setDoc(FS.doc(db,'menu','styles'),{list:STARTER.styles,updatedAt:FS.serverTimestamp()});
-    await FS.setDoc(FS.doc(db,'menu','pans'),  {list:STARTER.pans,  updatedAt:FS.serverTimestamp()});
+    await FS.setDoc(FS.doc(db,'menu','pans'),   {list:STARTER.pans,   updatedAt:FS.serverTimestamp()});
+    await FS.setDoc(FS.doc(db,'menu','cats'),   {list:STARTER.cats,   updatedAt:FS.serverTimestamp()});
+    await FS.setDoc(FS.doc(db,'menu','items'),  {list:STARTER.items,  updatedAt:FS.serverTimestamp()});
+    await FS.setDoc(FS.doc(db,'menu','bottles'),{list:STARTER.bottles,updatedAt:FS.serverTimestamp()});
     sched=Object.assign({},STARTER.schedule);
     policy=Object.assign({},STARTER.policy);
     business=Object.assign({},STARTER.business,business);
-    menu.styles=STARTER.styles.slice();
     menu.pans=STARTER.pans.slice();
+    menu.cats=STARTER.cats.slice();
+    menu.items=STARTER.items.slice();
+    menu.bottles=STARTER.bottles.slice();
     renderSched(); renderTw(); renderMenuEditors(); renderSettings(); renderCalendar();
     ok('seedStatus','Done ✓ — booking rules and chicken styles are live. Packages stay empty until you add them.');
   }catch(e){ err('seedStatus',e); }

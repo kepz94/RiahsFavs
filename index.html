@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   Riah's Fav's — public site — Version 2.6
+   Riah's Fav's — public site — Version 3.0
    Palette pulled straight off the logo:
      gold #F7A81B → orange #F26522 → red #E01B12  (the wordmark gradient)
      ribbon blue #1B4FA8 · plumeria cream #FFF3D6
@@ -311,24 +311,58 @@ input,select,textarea{font-size:var(--t-control)}
 .stylecard{display:block;width:100%;text-align:left;background:var(--ink-2);border:1.5px solid var(--line);border-radius:16px;padding:15px;margin-top:10px;color:var(--cream)}
 .stylecard.sel{border-color:var(--gold);background:rgba(247,168,27,.09)}
 .stylecard:disabled{opacity:.35}
-/* ===== PAN PICKER ===== */
-.panbox{background:var(--ink-2);border:1.5px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}
-.panbox-k{font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
-.panbox-n{font-family:'Archivo Black',sans-serif;font-size:1.05rem;margin-top:3px}
-.panbox-d{font-size:.83rem;color:var(--muted);font-weight:600;margin-top:5px}
-.panline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;
-  padding:11px 13px;border-radius:12px;background:var(--ink);border:1.5px solid transparent}
-.panline.on{border-color:var(--gold);background:rgba(247,168,27,.09)}
-.panline-t{min-width:0}
-.panline-n{display:block;font-weight:800;font-size:.9rem}
-.panline-p{display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin-top:2px}
-.panline.on .panline-p{color:var(--gold)}
-.panstep{display:flex;align-items:center;gap:4px;flex:none}
-.panstep button{width:38px;height:38px;border-radius:11px;background:var(--ink-3);color:var(--cream);
+/* ===== PRINTED MENU TABLE ===== */
+.mcat{margin-top:26px}
+.mcat-h{font-family:'Archivo Black',sans-serif;font-size:1.05rem;color:var(--gold);
+  display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:2px solid rgba(247,168,27,.3)}
+.mcat-i{font-size:1.1rem}
+.mrow{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:baseline;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.mrow:last-child{border-bottom:none}
+.mrow.mhead{font-size:.62rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);padding-top:12px}
+.mitem{font-weight:700;min-width:0}
+.mprice{text-align:right;font-weight:800;color:var(--petal);font-variant-numeric:tabular-nums}
+.mrow.mhead .mprice{color:var(--muted);font-weight:800}
+@media(max-width:380px){ .mrow{grid-template-columns:1fr 62px 62px;font-size:.85rem} }
+
+/* ===== ORDER BUILDER ===== */
+.jumpbar{display:flex;gap:7px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 10px;
+  position:sticky;top:0;z-index:4;background:var(--ink);scrollbar-width:none}
+.jumpbar::-webkit-scrollbar{display:none}
+.jchip{flex:none;background:var(--ink-2);border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-size:.78rem;font-weight:800;color:var(--cream);white-space:nowrap}
+.jchip:active{border-color:var(--gold)}
+.ocat{margin-top:22px;scroll-margin-top:60px}
+.ocat-h{font-family:'Archivo Black',sans-serif;font-size:.95rem;color:var(--gold);margin-bottom:10px}
+.oitem{background:var(--ink-2);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.oitem-n{font-weight:800;font-size:.98rem;margin-bottom:4px}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px;
+  padding:10px 12px;border-radius:12px;background:var(--ink);border:1.5px solid transparent}
+.orow.on{border-color:var(--gold);background:rgba(247,168,27,.09)}
+.orow-t{min-width:0}
+.orow-n{display:block;font-weight:700;font-size:.84rem;color:var(--muted)}
+.orow-p{display:block;font-weight:800;font-size:.95rem;margin-top:2px}
+.orow.on .orow-p{color:var(--gold)}
+.ostep{display:flex;align-items:center;gap:4px;flex:none}
+.ostep button{width:38px;height:38px;border-radius:11px;background:var(--ink-3);color:var(--cream);
   font-weight:800;font-size:1.15rem;line-height:1}
-.panstep button:active{background:var(--gold);color:var(--ink)}
-.panstep-v{min-width:30px;text-align:center;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.panline.on .panstep-v{color:var(--gold)}
+.ostep button:disabled{opacity:.3}
+.ostep button:active:not(:disabled){background:var(--gold);color:var(--ink)}
+.ostep-v{min-width:28px;text-align:center;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.orow.on .ostep-v{color:var(--gold)}
+
+/* sticky running total — the only thing saying the order is adding up */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--ink) 70%,rgba(20,16,16,.9));border-top:1px solid var(--line);
+  transform:translateY(130%);transition:transform .25s;pointer-events:none;display:none}
+body.on-order-step .cartbar{display:block}
+.cartbar.on{transform:none;pointer-events:auto}
+.cartbar-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cartbar-in .btn{margin:0;flex:none;padding:13px 24px}
+.cart-n{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cart-t{font-family:'Archivo Black',sans-serif;font-size:1.25rem;
+  background:var(--grad-h);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .est{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}
 .est-row{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;padding:5px 0;gap:12px}
@@ -436,7 +470,7 @@ input,select,textarea{font-size:var(--t-control)}
       <span class="fallback"><span class="f1">Riah's</span><span class="f2">FAV'S</span></span>
     </a>
     <div id="heroMedia"></div>
-    <h1 class="display">Korean fried chicken,<br><span class="grad-t">catered by our family.</span></h1>
+    <h1 class="display">Korean fried chicken<br><span class="grad-t">&amp; island favorites.</span></h1>
     <p id="heroTagline">Fried fresh for your party, office lunch, wedding or fundraiser.</p>
     <div class="tag" id="heroNotice">⏳ 2 weeks' notice minimum</div>
     <div class="cta-row">
@@ -458,22 +492,16 @@ input,select,textarea{font-size:var(--t-control)}
 
 <section id="menu" class="rv">
   <div class="wrap">
-    <span class="eyebrow">How we fry it</span>
-    <h2 class="title display">Two ways, both original</h2>
-    <p class="sub">That's the whole lineup. We keep it simple and do it right.</p>
-    <div class="styles" id="styleList"></div>
-
-    <div id="pkgWrap">
-      <span class="eyebrow" style="display:block;margin-top:38px">The spread</span>
-      <h2 class="title display">Catering packages</h2>
-      <div id="pkgList" class="grid2"></div>
+    <span class="eyebrow">The catering menu</span>
+    <h2 class="title display">Priced by the pan</h2>
+    <p class="sub" id="panSubline">Half pan and full pan on everything. Serving counts are estimates and vary by portion size.</p>
+    <div id="menuTables"></div>
+    <div id="bottleWrap" style="display:none">
+      <span class="eyebrow" style="display:block;margin-top:34px">Take some home</span>
+      <h2 class="title display">Bottled sauces</h2>
+      <div id="bottleList" class="chips"></div>
     </div>
-
-    <div id="sidesWrap" style="display:none">
-      <span class="eyebrow" style="display:block;margin-top:38px">Sides</span>
-      <h2 class="title display">Round it out</h2>
-      <div class="chips" id="sideList"></div>
-    </div>
+    <button class="btn btn-block" style="margin-top:24px" onclick="openSheet()">Start an order</button>
   </div>
 </section>
 
@@ -491,8 +519,8 @@ input,select,textarea{font-size:var(--t-control)}
     <span class="eyebrow">How catering works</span>
     <h2 class="title display">Four steps, no surprises</h2>
     <div class="steps">
-      <div class="stepbox"><b>Send your request</b><p>Date, guest count, how you want it fried. Takes two minutes. Requests must be at least <b id="howLead">14</b> days out.</p></div>
-      <div class="stepbox"><b>We confirm &amp; quote</b><p>You get a text within 24 hours with the exact total — food, travel and any extras itemized.</p></div>
+      <div class="stepbox"><b>Build your order</b><p>Pick your date, then add pans straight off the menu. Takes two minutes. Orders must be at least <b id="howLead">14</b> days out.</p></div>
+      <div class="stepbox"><b>We accept it</b><p>You already see your food total as you build the order. We text within 24 hours to confirm the date and add travel if there is any.</p></div>
       <div class="stepbox"><b>Deposit locks the date</b><p>A <b id="howDeposit">50</b>% deposit holds your slot. The balance is due the day of.</p></div>
       <div class="stepbox"><b>We show up hot</b><p>Delivered in insulated trays timed to your serving window, or fried on-site. Sauce stays on the side.</p></div>
     </div>
@@ -540,8 +568,8 @@ input,select,textarea{font-size:var(--t-control)}
 <div class="sheet" id="sheet">
   <div class="sheet-top">
     <button class="sheet-x" onclick="closeSheet()">✕</button>
-    <div class="prog"><i id="progBar" style="width:20%"></i></div>
-    <div class="pstep" id="progTxt">1 / 5</div>
+    <div class="prog"><i id="progBar" style="width:25%"></i></div>
+    <div class="pstep" id="progTxt">1 / 4</div>
   </div>
 
   <div class="wstep on" id="step1">
@@ -559,40 +587,33 @@ input,select,textarea{font-size:var(--t-control)}
     <div class="nav-row"><button class="btn btn-block" id="next1" disabled onclick="goStep(2)">Continue</button></div>
   </div>
 
+  <!-- STEP 2: build the order, one screen -->
   <div class="wstep" id="step2">
-    <h2 class="display">How many pans?</h2>
-    <p class="sub">Pick pans of each style. Mix them freely — a full pan sauced and a half pan original is a normal order.</p>
-    <div id="styleOpts"></div>
-    <div class="est" id="estBox3"></div>
-    <span class="lbl">Service style</span>
+    <h2 class="display">Build your order</h2>
+    <p class="sub">Everything is priced by the pan. Add what you want — the total updates as you go.</p>
+    <div class="jumpbar" id="catJump"></div>
+    <div id="orderBuild"></div>
+
+    <span class="lbl">How should we get it to you?</span>
     <div class="chips" id="serviceChips"></div>
     <div class="note" id="serviceNote"></div>
-    <div class="nav-row">
+
+    <div class="est" id="estBox3"></div>
+
+    <div class="nav-row" style="margin-bottom:72px">
       <button class="btn btn-soft" onclick="goStep(1)">Back</button>
       <button class="btn" id="next2" disabled onclick="goStep(3)">Continue</button>
+    </div>
+
+    <div class="cartbar" id="cartBar">
+      <div class="cartbar-in">
+        <div><div class="cart-n" id="cartN">0 items</div><div class="cart-t" id="cartT">$0</div></div>
+        <button class="btn" onclick="goStep(3)">Continue</button>
+      </div>
     </div>
   </div>
 
   <div class="wstep" id="step3">
-    <h2 class="display">Sides &amp; extras</h2>
-    <p class="sub">Optional, and priced by the pan just like the chicken.</p>
-    <div id="sidesSection">
-      <span class="lbl">Sides</span>
-      <div class="chips" id="sideOpts"></div>
-    </div>
-    <div id="addonSection">
-      <span class="lbl">Add-ons</span>
-      <div class="chips" id="addonOpts"></div>
-    </div>
-    <div id="step3Empty"></div>
-    <div class="est" id="estBox"></div>
-    <div class="nav-row">
-      <button class="btn btn-soft" onclick="goStep(2)">Back</button>
-      <button class="btn" onclick="goStep(4)">Continue</button>
-    </div>
-  </div>
-
-  <div class="wstep" id="step4">
     <h2 class="display">Where do we bring it?</h2>
     <p class="sub">We text your exact quote — usually within a few hours, always within 24.</p>
     <span class="lbl">Your name</span>
@@ -612,13 +633,13 @@ input,select,textarea{font-size:var(--t-control)}
     <textarea class="field" id="fNotes" placeholder="Allergies, spice level, parking or power situation, timing…"></textarea>
     <div class="est" id="estBox2"></div>
     <div class="nav-row">
-      <button class="btn btn-soft" onclick="goStep(3)">Back</button>
+      <button class="btn btn-soft" onclick="goStep(2)">Back</button>
       <button class="btn" id="submitBtn" onclick="sendReq()">Send request</button>
     </div>
     <div class="status" id="submitStatus"></div>
   </div>
 
-  <div class="wstep" id="step5">
+  <div class="wstep" id="step4">
     <div class="confirm">
       <div class="check-wrap" id="checkWrap">
         <svg viewBox="0 0 100 100"><circle class="check-ring" cx="50" cy="50" r="45"></circle><path class="check-tick" d="M28 52 L44 66 L72 34"></path></svg>
@@ -632,8 +653,8 @@ input,select,textarea{font-size:var(--t-control)}
 </div>
 
 <script>
-/* ================= Riah's Fav's — live site · Version 2.6 ================= */
-var RF_VERSION = '2.6';
+/* ================= Riah's Fav's — live site · Version 3.0 ================= */
+var RF_VERSION = '3.0';
 var dynImport = new Function('u','return import(u)');
 
 /* ---------------------------------------------------------------
@@ -694,15 +715,40 @@ var FALLBACK = {
   policy: { depositPercent: 50, payInFullUnder: 0 },
   /* Catering is priced BY THE PAN, not per guest. Pan prices here are the
      chicken price; each side carries its own half/full price. */
+  /* Pan sizes carry SERVINGS only. Every item prices its own half and full,
+     because the printed menu does: a full pan of Teriyaki Beef is $230 and a
+     full pan of White Rice is $50. */
   pans: [
-    { id:'half', label:'Half pan', price:85,  serves:'Feeds 8–10 as the main, 12–15 alongside sides',  active:true },
-    { id:'full', label:'Full pan', price:140, serves:'Feeds 15–20 as the main, 25–30 alongside sides', active:true }
+    { id:'half', label:'Half pan', serves:'20–25 servings', active:true },
+    { id:'full', label:'Full pan', serves:'40–45 servings', active:true }
   ],
-  styles: [
-    { id:'sauced', label:'Original Korean Style', kicker:'Sauced', desc:'Our original, tossed in sauce and served hot.', active:true },
-    { id:'plain',  label:'Original',              kicker:'No sauce', desc:'Same chicken, no sauce. Crispy straight through.', active:true }
+  cats: [
+    { id:'meats',    label:'Meats & Island Favorites', icon:'🍗' },
+    { id:'sides',    label:'Sides & Salads',           icon:'🥗' },
+    { id:'desserts', label:'Signature Desserts',       icon:'🍰' }
   ],
-  sides: [], addons: [],
+  items: [
+    { id:'kofc_plain', label:'KoFC — No Sauce',        cat:'meats', prices:{half:90,  full:150}, active:true },
+    { id:'kofc_sig',   label:'KoFC — Signature Sauce', cat:'meats', prices:{half:95,  full:170}, active:true },
+    { id:'katsu',      label:'Chicken Katsu',          cat:'meats', prices:{half:80,  full:160}, active:true },
+    { id:'teri_beef',  label:'Teriyaki Beef',          cat:'meats', prices:{half:120, full:230}, active:true },
+    { id:'haw_bbq',    label:'Hawaiian BBQ Chicken',   cat:'meats', prices:{half:80,  full:160}, active:true },
+    { id:'kalua',      label:'Kalua Pork',             cat:'meats', prices:{half:75,  full:140}, active:true },
+    { id:'sapasui_pb', label:'Sapasui (Pork Belly)',   cat:'meats', prices:{half:70,  full:140}, active:true },
+    { id:'sapasui_ch', label:'Sapasui (Chicken)',      cat:'meats', prices:{half:65,  full:130}, active:true },
+    { id:'mac_salad',  label:'Macaroni Salad',         cat:'sides', prices:{half:40,  full:70},  active:true },
+    { id:'pot_salad',  label:'Potato Salad',           cat:'sides', prices:{half:45,  full:80},  active:true },
+    { id:'rice',       label:'White Rice',             cat:'sides', prices:{half:30,  full:50},  active:true },
+    { id:'green_salad',label:'Green Salad w/ House Dressing', cat:'sides', prices:{half:35, full:65}, active:true },
+    { id:'banana_pie', label:'Riah’s Banana Cream Pie',cat:'desserts', prices:{half:35, full:65}, active:true },
+    { id:'chantilly',  label:'Chantilly Banana Cake',  cat:'desserts', prices:{half:35, full:65}, active:true }
+  ],
+  /* Bottled sauces are retail units, not pans — one price, any quantity. */
+  bottles: [
+    { id:'kofc_sauce', label:'Korean Fried Chicken Sauce', price:8.50, active:true },
+    { id:'teri_sauce', label:'Teriyaki Sauce',             price:8.00, active:true }
+  ],
+  bottleNote: '24 oz',
   services: [
     { id:'dropoff', label:'Drop-off',       desc:'Trays delivered hot',  fee:false },
     /* The on-site fee depends on hours, staff and distance, so it is never
@@ -712,9 +758,9 @@ var FALLBACK = {
   ],
   occasions: ['Birthday','Wedding','Office lunch','Graduation','Church / community','Fundraiser','Block party','Other'],
   business: {
-    tagline: 'Fried fresh for your party, office lunch, wedding or fundraiser.',
+    tagline: 'Korean fried chicken and island favorites, by the pan.',
     serviceArea: 'Salt Lake County, Davis County, and parts of Utah County.',
-    instagram: null, tiktok: null, facebook: null, phone: null, email: null
+    instagram: null, tiktok: null, facebook: null, phone: '801-215-9239', email: null
   },
   cause: { active:false, heading:'', body:'', linkLabel:'', linkUrl:'' },
   hero: { kind:'none', img:null, reelId:null, frame:{ w:320, h:320, y:0 },
@@ -724,8 +770,9 @@ var FALLBACK = {
 
 var db=null, FS=null;
 var data = {
-  schedule:FALLBACK.schedule, policy:FALLBACK.policy, styles:FALLBACK.styles,
-  pans:FALLBACK.pans, sides:[], addons:[], services:FALLBACK.services, occasions:FALLBACK.occasions,
+  schedule:FALLBACK.schedule, policy:FALLBACK.policy,
+  pans:FALLBACK.pans, cats:FALLBACK.cats, items:FALLBACK.items, bottles:FALLBACK.bottles,
+  services:FALLBACK.services, occasions:FALLBACK.occasions,
   business:FALLBACK.business, cause:FALLBACK.cause, hero:FALLBACK.hero, weeks:{}, events:[], gallery:[]
 };
 
@@ -733,7 +780,8 @@ var data = {
    so a line is addressable by exactly the two things that define it. */
 var order = {
   weekId:null, weekLabel:null, dayISO:null, dayLabel:null, shortNotice:false, window:null,
-  chicken:{}, sideQty:{}, addons:[],
+  /* qty keyed "<itemId>|<panId>" for pans, bottleQty keyed "<bottleId>". */
+  qty:{}, bottleQty:{},
   service:'dropoff', serviceLabel:'Drop-off', serviceFee:false, occasion:null
 };
 
@@ -748,7 +796,7 @@ var order = {
     function gd(c,i){ return FS.getDoc(FS.doc(db,c,i)).then(function(s){ return s.exists()?s.data():null; }).catch(function(){ return null; }); }
     var r = await Promise.all([
       gd('settings','schedule'), gd('settings','policy'), gd('settings','business'), gd('settings','cause'), gd('settings','hero'),
-      gd('menu','styles'), gd('menu','pans'), gd('menu','sides'), gd('menu','addons'),
+      gd('menu','pans'), gd('menu','items'), gd('menu','bottles'), gd('menu','cats'),
       FS.getDocs(FS.collection(db,'weeks')).catch(function(){return null;}),
       FS.getDocs(FS.query(FS.collection(db,'events'), FS.orderBy('dateISO','asc'), FS.limit(40))).catch(function(){return null;}),
       FS.getDocs(FS.query(FS.collection(db,'gallery'), FS.orderBy('createdAtMs','desc'), FS.limit(24))).catch(function(){return null;})
@@ -758,10 +806,10 @@ var order = {
     if(r[2]) data.business = Object.assign({}, FALLBACK.business, r[2]);
     if(r[3]) data.cause    = Object.assign({}, FALLBACK.cause, r[3]);
     if(r[4]) data.hero     = Object.assign({}, FALLBACK.hero, r[4]);
-    if(r[5] && r[5].list && r[5].list.length) data.styles = r[5].list;
-    if(r[6] && r[6].list && r[6].list.length) data.pans = r[6].list;
-    if(r[7] && r[7].list) data.sides    = r[7].list;
-    if(r[8] && r[8].list) data.addons   = r[8].list;
+    if(r[5] && r[5].list && r[5].list.length) data.pans    = r[5].list;
+    if(r[6] && r[6].list && r[6].list.length) data.items   = r[6].list;
+    if(r[7] && r[7].list)                     data.bottles = r[7].list;
+    if(r[8] && r[8].list && r[8].list.length) data.cats    = r[8].list;
     if(r[9]) r[9].forEach(function(d){ data.weeks[d.id] = d.data(); });
     if(r[10]) r[10].forEach(function(d){ data.events.push(Object.assign({id:d.id}, d.data())); });
     if(r[11]) r[11].forEach(function(d){ data.gallery.push(Object.assign({id:d.id}, d.data())); });
@@ -773,10 +821,10 @@ var order = {
 
 function renderAll(){
   buildWeeks(); renderWeekStrip(); renderWeekOpts();
-  renderStyles(); renderPans(); renderSidesPublic();
+  renderMenuPublic();
   renderEvents(); renderCause(); renderGallery(); applyHero();
   renderTimeWindows(); renderServices(); renderOccasions();
-  renderChickenOpts(); renderSideOpts(); renderAddonOpts();
+  renderOrderBuilder();
   applyCopy(); refreshEst(); gateStep1(); gateStep2();
   settleHash();
 }
@@ -866,59 +914,51 @@ function renderWeekStrip(){
 }
 
 /* ================= public menu ================= */
-function renderStyles(){
-  var el=document.getElementById('styleList'); el.innerHTML='';
-  activeOnly(data.styles).forEach(function(s){
-    var d=document.createElement('div');
-    d.className='style'+(s.id==='plain'?' plain':'');
-    d.innerHTML='<div class="style-k">'+escH(s.kicker||'')+'</div><div class="style-n">'+escH(s.label)+'</div>'+
-      (s.desc?'<div class="style-d">'+escH(s.desc)+'</div>':'');
-    el.appendChild(d);
+/* ---- menu helpers: one answer per question, used by the page and the order builder ---- */
+function itemPrice(it, panId){ return (it.prices && it.prices[panId]) || 0; }
+function pricedPans(it){ return activeOnly(data.pans).filter(function(p){ return itemPrice(it,p.id)>0; }); }
+/* An item with no price on any pan size cannot be ordered, so it is not shown either. */
+function orderableItems(cat){
+  return activeOnly(data.items)
+    .filter(function(it){ return (!cat || it.cat===cat) && pricedPans(it).length>0; });
+}
+function orderableBottles(){ return activeOnly(data.bottles).filter(function(b){ return b.price>0; }); }
+function catsWithItems(){ return activeOnly(data.cats).filter(function(c){ return orderableItems(c.id).length>0; }); }
+
+/* ---- public menu: the printed card, as a table ---- */
+function renderMenuPublic(){
+  var host=document.getElementById('menuTables'); host.innerHTML='';
+  var pans=activeOnly(data.pans);
+
+  setTxt('panSubline', pans.map(function(p){ return p.label+' · '+(p.serves||''); }).join('   ·   ') +
+    '. Serving counts are estimates and vary by portion size.');
+
+  catsWithItems().forEach(function(c){
+    var block=document.createElement('div'); block.className='mcat';
+    block.innerHTML='<div class="mcat-h"><span class="mcat-i">'+escH(c.icon||'')+'</span>'+escH(c.label)+'</div>'+
+      '<div class="mrow mhead"><span class="mitem">Item</span>'+
+        pans.map(function(p){ return '<span class="mprice">'+escH(p.label.replace(' pan',''))+'</span>'; }).join('')+'</div>'+
+      orderableItems(c.id).map(function(it){
+        return '<div class="mrow"><span class="mitem">'+escH(it.label)+'</span>'+
+          pans.map(function(p){
+            var pr=itemPrice(it,p.id);
+            return '<span class="mprice">'+(pr?money(pr):'—')+'</span>';
+          }).join('')+'</div>';
+      }).join('');
+    host.appendChild(block);
+  });
+
+  var bottles=orderableBottles();
+  document.getElementById('bottleWrap').style.display=bottles.length?'block':'none';
+  var bl=document.getElementById('bottleList'); bl.innerHTML='';
+  bottles.forEach(function(b){
+    var el=document.createElement('span'); el.className='chip';
+    el.innerHTML=escH(b.label)+'<span class="meta">'+money(b.price)+
+      (data.bottleNote?' · '+escH(data.bottleNote):'')+'</span>';
+    bl.appendChild(el);
   });
 }
-function panPrice(p){ return p.price || 0; }
 
-/* ---- public menu: the pan card ---- */
-function renderPans(){
-  var list=activeOnly(data.pans), el=document.getElementById('pkgList');
-  el.className='grid2'; el.innerHTML='';
-  if(!list.length){
-    el.className='';
-    el.innerHTML='<div class="empty"><b>Pricing on request</b><p>Send your date and what you need and we’ll quote it.</p></div>';
-    return;
-  }
-  list.forEach(function(p){
-    var d=document.createElement('div'); d.className='pkg';
-    d.innerHTML='<div class="pkg-h"><div class="pkg-n">'+escH(p.label)+'</div>'+
-      '<div class="pkg-p">'+money(panPrice(p))+'<span>per pan</span></div></div>'+
-      (p.serves?'<div class="pkg-d">'+escH(p.serves)+'</div>':'');
-    el.appendChild(d);
-  });
-}
-function sidePrice(sd,panId){ return (sd.prices && sd.prices[panId]) || 0; }
-function pricedPansFor(sd){ return activeOnly(data.pans).filter(function(p){ return sidePrice(sd,p.id)>0; }); }
-/* A side with no price on any pan size cannot be ordered, so it must not be
-   advertised either — otherwise the menu lists something the form refuses. */
-function orderableSides(){ return activeOnly(data.sides).filter(function(sd){ return pricedPansFor(sd).length>0; }); }
-
-function renderSidesPublic(){
-  var list=orderableSides();
-  document.getElementById('sidesWrap').style.display=list.length?'block':'none';
-  var el=document.getElementById('sideList'); el.innerHTML='';
-  list.forEach(function(sd){
-    var bits=pricedPansFor(sd).map(function(p){ return escH(p.label)+' '+money(sidePrice(sd,p.id)); }).join(' · ');
-    var b=document.createElement('span'); b.className='chip';
-    b.innerHTML=escH(sd.label)+'<span class="meta">'+bits+'</span>';
-    el.appendChild(b);
-  });
-}
-
-var EV_KIND={market:'Farmers market',popup:'Pop-up',truck:'Food truck stop',festival:'Festival',fundraiser:'Fundraiser',private:'Private event'};
-
-/* An event is a LIST OF DAYS, not a date range — "Fri, Sat, Mon" is three
-   discrete days with a gap, and each one can have its own hours.
-   Older events stored as dateISO/endDateISO are normalised here so nothing
-   saved before this change disappears from the site. */
 function eventDays(e){
   if(Array.isArray(e.days) && e.days.length){
     return e.days.filter(function(d){ return d && d.dateISO; })
@@ -1237,51 +1277,92 @@ function gateStep1(){
 }
 
 /* ---- the pan stepper, shared by chicken and sides ---- */
-function panLine(label, price, key, bag, onChange){
-  var row=document.createElement('div'); row.className='panline';
-  var n=bag[key]||0;
-  row.innerHTML='<div class="panline-t"><span class="panline-n">'+escH(label)+'</span>'+
-    '<span class="panline-p">'+money(price)+'</span></div>';
-  var st=document.createElement('div'); st.className='panstep';
+
+/* ---- wizard step 2: chicken, one pan line per style x pan size ---- */
+/* ---- the order builder: every category on one screen with a sticky cart ----
+   The printed menu is 16 items. Splitting it across wizard steps meant
+   scrolling blind; one screen with a category jump bar and a running total
+   is how people actually shop. */
+function qtyOf(key, bag){ return bag[key]||0; }
+function setQty(key, bag, v, onChange){
+  v=Math.max(0,Math.min(99,v));
+  if(v) bag[key]=v; else delete bag[key];
+  if(onChange) onChange();
+}
+function stepperRow(label, priceText, key, bag, onChange){
+  var row=document.createElement('div'); row.className='orow';
+  row.innerHTML='<div class="orow-t"><span class="orow-n">'+escH(label)+'</span>'+
+    '<span class="orow-p">'+priceText+'</span></div>';
+  var st=document.createElement('div'); st.className='ostep';
   var minus=document.createElement('button'); minus.type='button'; minus.textContent='−';
-  var val=document.createElement('span'); val.className='panstep-v'; val.textContent=n;
+  minus.setAttribute('aria-label','Remove one '+label);
+  var val=document.createElement('span'); val.className='ostep-v'; val.textContent=qtyOf(key,bag);
   var plus=document.createElement('button'); plus.type='button'; plus.textContent='+';
-  function set(v){
-    v=Math.max(0,Math.min(99,v));
-    if(v) bag[key]=v; else delete bag[key];
-    val.textContent=v;
-    row.classList.toggle('on', v>0);
-    onChange();
+  plus.setAttribute('aria-label','Add one '+label);
+  function paint(){
+    var n=qtyOf(key,bag);
+    val.textContent=n; row.classList.toggle('on',n>0); minus.disabled=!n;
   }
-  minus.onclick=function(){ set((bag[key]||0)-1); };
-  plus.onclick =function(){ set((bag[key]||0)+1); };
+  minus.onclick=function(){ setQty(key,bag,qtyOf(key,bag)-1,function(){ paint(); onChange(); }); };
+  plus.onclick =function(){ setQty(key,bag,qtyOf(key,bag)+1,function(){ paint(); onChange(); }); };
   st.appendChild(minus); st.appendChild(val); st.appendChild(plus);
-  row.appendChild(st);
-  row.classList.toggle('on', n>0);
+  row.appendChild(st); paint();
   return row;
 }
 
-/* ---- wizard step 2: chicken, one pan line per style x pan size ---- */
-function renderChickenOpts(){
-  var el=document.getElementById('styleOpts'); el.innerHTML='';
-  var pans=activeOnly(data.pans);
-  activeOnly(data.styles).forEach(function(st){
-    var box=document.createElement('div'); box.className='panbox';
-    box.innerHTML='<div class="panbox-k">'+escH(st.kicker||'')+'</div>'+
-      '<div class="panbox-n">'+escH(st.label)+'</div>'+
-      (st.desc?'<div class="panbox-d">'+escH(st.desc)+'</div>':'');
-    pans.forEach(function(p){
-      box.appendChild(panLine(p.label, panPrice(p), st.id+'|'+p.id, order.chicken, function(){
-        gateStep2(); refreshEst();
-      }));
-    });
-    el.appendChild(box);
+function renderOrderBuilder(){
+  var host=document.getElementById('orderBuild'); if(!host) return;
+  host.innerHTML='';
+  var cats=catsWithItems();
+
+  var jump=document.getElementById('catJump'); jump.innerHTML='';
+  cats.concat(orderableBottles().length?[{id:'bottles',label:'Sauces',icon:'🫙'}]:[]).forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='jchip';
+    b.textContent=(c.icon?c.icon+' ':'')+c.label
+      .replace(' & Island Favorites','').replace(' & Salads','').replace('Signature ','');
+    b.onclick=function(){
+      var t=document.getElementById('ocat-'+c.id);
+      if(t) document.getElementById('sheet').scrollTo({top:t.offsetTop-70,behavior:'smooth'});
+    };
+    jump.appendChild(b);
   });
+
+  cats.forEach(function(c){
+    var box=document.createElement('div'); box.className='ocat'; box.id='ocat-'+c.id;
+    box.innerHTML='<div class="ocat-h">'+escH((c.icon?c.icon+' ':'')+c.label)+'</div>';
+    orderableItems(c.id).forEach(function(it){
+      var card=document.createElement('div'); card.className='oitem';
+      card.innerHTML='<div class="oitem-n">'+escH(it.label)+'</div>';
+      pricedPans(it).forEach(function(p){
+        card.appendChild(stepperRow(
+          p.label + (p.serves?' · '+p.serves:''),
+          money(itemPrice(it,p.id)),
+          it.id+'|'+p.id, order.qty, afterCartChange));
+      });
+      box.appendChild(card);
+    });
+    host.appendChild(box);
+  });
+
+  var bottles=orderableBottles();
+  if(bottles.length){
+    var bbox=document.createElement('div'); bbox.className='ocat'; bbox.id='ocat-bottles';
+    bbox.innerHTML='<div class="ocat-h">🫙 Bottled sauces'+(data.bottleNote?' · '+escH(data.bottleNote):'')+'</div>';
+    var card=document.createElement('div'); card.className='oitem';
+    bottles.forEach(function(b){
+      card.appendChild(stepperRow(b.label, money(b.price), b.id, order.bottleQty, afterCartChange));
+    });
+    bbox.appendChild(card);
+    host.appendChild(bbox);
+  }
+  afterCartChange();
 }
+
 function renderServices(){
   var el=document.getElementById('serviceChips'); el.innerHTML='';
   (data.services||FALLBACK.services).forEach(function(sv,i){
-    var b=document.createElement('button'); b.type='button'; b.className='chip'+(i===0?' sel':'')+(sv.fee?' fee':'');
+    var b=document.createElement('button'); b.type='button';
+    b.className='chip'+(i===0?' sel':'')+(sv.fee?' fee':'');
     b.innerHTML=escH(sv.label)+'<span class="meta">'+escH(sv.desc||'')+'</span>';
     b.onclick=function(){
       selectOne(el,b);
@@ -1293,89 +1374,58 @@ function renderServices(){
   });
 }
 function paintServiceNote(sv){
-  var n=document.getElementById('serviceNote');
-  if(!n) return;
+  var n=document.getElementById('serviceNote'); if(!n) return;
   n.textContent = sv.fee ? ('💵 ' + (sv.feeNote || 'Extra fee — quoted with your total') +
     '. It depends on how long you need us and how far we travel, so we price it by hand rather than guess.') : '';
   n.classList.toggle('on', !!sv.fee);
 }
-function panCount(bag){ return Object.keys(bag).reduce(function(n,k){ return n+bag[k]; },0); }
-function gateStep2(){
-  var n=document.getElementById('next2');
-  if(n) n.disabled = panCount(order.chicken) === 0;
-}
 
-/* ---- wizard step 3: sides by the pan, plus flat add-ons ---- */
-function renderSideOpts(){
-  var list=orderableSides();
-  document.getElementById('sidesSection').style.display=list.length?'block':'none';
-  var el=document.getElementById('sideOpts'); el.innerHTML='';
-  list.forEach(function(sd){
-    var priced=pricedPansFor(sd);
-    var box=document.createElement('div'); box.className='panbox';
-    box.innerHTML='<div class="panbox-n">'+escH(sd.label)+'</div>';
-    priced.forEach(function(p){
-      box.appendChild(panLine(p.label, sidePrice(sd,p.id), sd.id+'|'+p.id, order.sideQty, refreshEst));
-    });
-    el.appendChild(box);
-  });
-  step3Empty();
+function cartCount(){
+  return orderLines().reduce(function(n,l){ return n+l.qty; },0);
 }
-function renderAddonOpts(){
-  var list=activeOnly(data.addons);
-  document.getElementById('addonSection').style.display=list.length?'block':'none';
-  var el=document.getElementById('addonOpts'); el.innerHTML='';
-  list.forEach(function(a){
-    var b=document.createElement('button'); b.type='button'; b.className='chip';
-    b.innerHTML=escH(a.label)+'<span class="meta">+'+money(a.price)+'</span>';
-    b.onclick=function(){
-      var at=order.addons.findIndex(function(x){ return x.id===a.id; });
-      if(at>=0){ order.addons.splice(at,1); b.classList.remove('sel'); }
-      else{ order.addons.push({id:a.id,label:a.label,price:a.price}); b.classList.add('sel'); }
-      refreshEst();
-    };
-    el.appendChild(b);
-  });
-  step3Empty();
+/* The sticky bar is the only thing telling people the order is adding up,
+   so it repaints on every single change. */
+function afterCartChange(){
+  refreshEst();
+  var n=cartCount(), total=estimateTotal();
+  var bar=document.getElementById('cartBar');
+  if(bar){
+    bar.classList.toggle('on', n>0);
+    document.getElementById('cartN').textContent = n + (n===1?' item':' items');
+    document.getElementById('cartT').textContent = money(total);
+  }
+  var nx=document.getElementById('next2');
+  if(nx) nx.disabled = n===0;
 }
-function step3Empty(){
-  var none = !orderableSides().length && !activeOnly(data.addons).length;
-  document.getElementById('step3Empty').innerHTML = none
-    ? '<div class="empty" style="margin-top:18px"><b>Nothing to add here yet</b><p>Tell us what you’d like on the side in the notes on the next step and we’ll price it into your quote.</p></div>'
-    : '';
-}
+function gateStep2(){ afterCartChange(); }
 
-/* ================= estimate ================= */
-function money(n){ return '$'+(Math.round((n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}); }
+/* Whole dollars stay clean ($150); anything with cents shows both ($8.50, never $8.5). */
+function money(n){
+  var v=Math.round((n||0)*100)/100, cents=Math.abs(v%1)>0.001;
+  return '$'+v.toLocaleString('en-US',{minimumFractionDigits:cents?2:0,maximumFractionDigits:2});
+}
 
 /* Every priced thing in the order, as one flat list of lines. The summary,
    the running total and the submitted request all read from this, so the
    number the customer sees and the number we store cannot disagree. */
 function orderLines(){
-  var lines=[];
-  var pans=activeOnly(data.pans);
+  var lines=[], pans=activeOnly(data.pans);
   function panById(id){ for(var i=0;i<pans.length;i++) if(pans[i].id===id) return pans[i]; return null; }
 
-  activeOnly(data.styles).forEach(function(st){
+  activeOnly(data.items).forEach(function(it){
     pans.forEach(function(p){
-      var q=order.chicken[st.id+'|'+p.id]||0;
+      var q=order.qty[it.id+'|'+p.id]||0;
       if(!q) return;
-      lines.push({ kind:'chicken', id:st.id, label:st.label, panId:p.id, pan:p.label,
-                   qty:q, unitPrice:panPrice(p), total:q*panPrice(p) });
-    });
-  });
-  orderableSides().forEach(function(sd){
-    pans.forEach(function(p){
-      var q=order.sideQty[sd.id+'|'+p.id]||0;
-      if(!q) return;
-      var pr=sidePrice(sd,p.id);
-      lines.push({ kind:'side', id:sd.id, label:sd.label, panId:p.id, pan:p.label,
+      var pr=itemPrice(it,p.id);
+      lines.push({ kind:'pan', cat:it.cat, id:it.id, label:it.label, panId:p.id, pan:p.label,
                    qty:q, unitPrice:pr, total:q*pr });
     });
   });
-  order.addons.forEach(function(a){
-    lines.push({ kind:'addon', id:a.id, label:a.label, panId:null, pan:null,
-                 qty:1, unitPrice:a.price, total:a.price });
+  activeOnly(data.bottles).forEach(function(b){
+    var q=order.bottleQty[b.id]||0;
+    if(!q) return;
+    lines.push({ kind:'bottle', cat:'bottles', id:b.id, label:b.label, panId:null, pan:null,
+                 qty:q, unitPrice:b.price, total:q*b.price });
   });
   return lines;
 }
@@ -1388,20 +1438,20 @@ function depositFor(total){
 function refreshEst(){
   var lines=orderLines(), html;
   if(!lines.length){
-    html='<div class="est-note">Add a pan to see your running total. Half and full pan prices are fixed — no per-head maths.</div>';
+    html='<div class="est-note">Add a pan to see your total. Prices are per pan and fixed — no per-head maths.</div>';
   }else{
     html=lines.map(function(l){
-      return '<div class="est-row"><span>'+escH(l.label)+(l.pan?' · '+escH(l.pan):'')+
-        (l.qty>1?' × '+l.qty:'')+'</span><span>'+money(l.total)+'</span></div>';
+      return '<div class="est-row"><span>'+(l.qty>1?l.qty+'× ':'')+escH(l.label)+
+        (l.pan?' · '+escH(l.pan):'')+'</span><span>'+money(l.total)+'</span></div>';
     }).join('');
     var total=estimateTotal();
     if(order.serviceFee){
       html+='<div class="est-row pending"><span>'+escH(order.serviceLabel)+'</span><span>fee quoted</span></div>';
     }
-    html+='<div class="est-row total"><span>Estimate</span><b>'+money(total)+'</b></div>'+
-      '<div class="est-note">Pan prices are firm.'+
+    html+='<div class="est-row total"><span>Order total</span><b>'+money(total)+'</b></div>'+
+      '<div class="est-note">Menu prices are firm.'+
       (order.serviceFee?' The '+escH(order.serviceLabel).toLowerCase()+' fee is not in this figure — it lands in your quote.':'')+
-      ' Travel and anything custom gets itemised in your real quote. '+
+      ' Travel and anything custom gets itemised when we confirm. '+
       'Deposit to hold the date would be about '+money(depositFor(total))+'.</div>';
   }
   ['estBox','estBox2','estBox3'].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML=html; });
@@ -1420,12 +1470,14 @@ function renderOccasions(){
 function openSheet(){ document.body.classList.add('sheet-open'); }
 function closeSheet(){ document.body.classList.remove('sheet-open'); setTimeout(function(){ goStep(1); },360); }
 function goStep(n){
-  for(var i=1;i<=5;i++) document.getElementById('step'+i).classList.toggle('on', i===n);
-  document.getElementById('progBar').style.width=(n*20)+'%';
-  document.getElementById('progTxt').textContent=n+' / 5';
+  for(var i=1;i<=4;i++){ var el=document.getElementById('step'+i); if(el) el.classList.toggle('on', i===n); }
+  document.getElementById('progBar').style.width=(n*25)+'%';
+  document.getElementById('progTxt').textContent=n+' / 4';
   document.getElementById('sheet').scrollTop=0;
-  if(n===3||n===4) refreshEst();
+  document.body.classList.toggle('on-order-step', n===2);
+  if(n===2||n===3) refreshEst();
 }
+
 
 /* ================= submit ================= */
 function digits(s){ return (s||'').replace(/\D/g,''); }
@@ -1479,7 +1531,7 @@ async function sendReq(){
       row('Service',order.serviceLabel+(order.serviceFee?' · fee quoted separately':''))+
       row('Where',venue?venue+' · '+addr:addr)+
       row('Estimate', total?money(total):'Quoted by text');
-    goStep(5);
+    goStep(4);
     try{ celebrate(); }catch(_e){}
   }catch(e){
     console.error(e);
@@ -1490,9 +1542,8 @@ async function sendReq(){
 }
 function row(k,v){ return '<div><span>'+escH(k)+'</span><b>'+escH(v)+'</b></div>'; }
 function panSummary(lines){
-  var pans=lines.filter(function(l){ return l.kind!=='addon'; });
-  if(!pans.length) return '';
-  return pans.map(function(l){ return l.qty+'× '+l.pan+' '+l.label; }).join(', ');
+  if(!lines.length) return '';
+  return lines.map(function(l){ return l.qty+'× '+(l.pan?l.pan+' ':'')+l.label; }).join(', ');
 }
 </script>
 

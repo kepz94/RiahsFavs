@@ -58,31 +58,52 @@ the two chicken styles.
 
 ---
 
-## Pricing is by the pan
+## The menu
 
-Catering is priced **per pan**, not per guest. There is no guest count
-anywhere in the request flow.
+Taken from the printed catering card. **Every item prices its own half and
+full pan** — a full pan of Teriyaki Beef is $230, a full pan of White Rice is
+$50. Pan sizes carry servings only.
 
-- `menu/pans` holds the pan sizes and the **chicken** price for each
-  (half pan $85, full pan $140 as set by the owner).
-- The customer picks a quantity for every style x pan-size combination, so
-  "1 full pan sauced + 1 half pan original" is one order with two lines.
-- `menu/sides` — each side carries its **own** price per pan size. Leave a
-  price blank and that size simply isn't offered for that side.
-- `menu/addons` — flat-price extras. Per-guest add-ons were removed along
-  with the guest count; there is nothing to multiply by.
+| | Half pan (20–25) | Full pan (40–45) |
+|---|---|---|
+| **Meats & Island Favorites** | | |
+| KoFC — No Sauce | $90 | $150 |
+| KoFC — Signature Sauce | $95 | $170 |
+| Chicken Katsu | $80 | $160 |
+| Teriyaki Beef | $120 | $230 |
+| Hawaiian BBQ Chicken | $80 | $160 |
+| Kalua Pork | $75 | $140 |
+| Sapasui (Pork Belly) | $70 | $140 |
+| Sapasui (Chicken) | $65 | $130 |
+| **Sides & Salads** | | |
+| Macaroni Salad | $40 | $70 |
+| Potato Salad | $45 | $80 |
+| White Rice | $30 | $50 |
+| Green Salad w/ House Dressing | $35 | $65 |
+| **Signature Desserts** | | |
+| Riah's Banana Cream Pie | $35 | $65 |
+| Chantilly Banana Cake | $35 | $65 |
 
-Every priced thing becomes a line in `lines[]` on the request, and the
-running total, the confirmation summary, the alert email and the admin card
-all read from that one list — so the number the customer saw and the number
-you quote from cannot disagree.
+Bottled sauces (24 oz) are retail units, not pans: KoFC Sauce $8.50,
+Teriyaki Sauce $8.00.
 
-Requests placed before this change still carry `guests` / `styles` /
-`packageLabel`. The admin detects which shape a record has and renders it
-accordingly, so old requests stay readable.
+```
+menu/pans     sizes + serving counts, NO prices
+menu/cats     the three categories and their order
+menu/items    every item with prices:{half, full} and a cat
+menu/bottles  flat-price retail units
+```
 
-Sides and add-ons still ship empty. With no sides set, that section hides
-itself on the site and in the request form.
+An item with no price on any pan size is not orderable, so it is hidden from
+the menu and the order form alike, and the admin says why on its row.
+
+`orderLines()` builds every priced line. The running total, the sticky cart,
+the confirmation, the alert email and the admin card all read from it, so the
+figure the customer saw and the figure you accept cannot drift apart.
+
+Requests placed before this change carry `guests` / `styles` / `packageLabel`
+or earlier `lines[]` shapes. The admin detects which shape a record has, so
+nothing already taken became unreadable.
 
 ## The two-week minimum
 
