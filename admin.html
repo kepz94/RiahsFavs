@@ -910,7 +910,11 @@ async function startAdmin(user){
   business= Object.assign({}, STARTER.business, p[2]||{});
   cause   = Object.assign({}, STARTER.cause,   p[3]||{});
   hero          = Object.assign({ kind:'none', img:null, reelId:null, frame:{w:320,h:320,y:0}, film:{url:null,poster:null,scrim:55,height:78,y:50} }, p[4]||{});
-  menu.pans    = (p[5]&&p[5].list&&p[5].list.length) ? p[5].list : STARTER.pans.slice();
+  /* Same guard as the public site: pre-3.0 pans carried a price, and loading
+     them into the editor would put the stale serving text back on the site. */
+  var storedPans = (p[5]&&p[5].list&&p[5].list.length) ? p[5].list : null;
+  if(storedPans && storedPans.some(function(x){ return x.price != null; })) storedPans = null;
+  menu.pans    = storedPans || STARTER.pans.slice();
   menu.items   = (p[6]&&p[6].list&&p[6].list.length) ? p[6].list : STARTER.items.slice();
   menu.bottles = (p[7]&&p[7].list) || STARTER.bottles.slice();
   menu.cats    = (p[8]&&p[8].list&&p[8].list.length) ? p[8].list : STARTER.cats.slice();

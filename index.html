@@ -806,7 +806,12 @@ var order = {
     if(r[2]) data.business = Object.assign({}, FALLBACK.business, r[2]);
     if(r[3]) data.cause    = Object.assign({}, FALLBACK.cause, r[3]);
     if(r[4]) data.hero     = Object.assign({}, FALLBACK.hero, r[4]);
-    if(r[5] && r[5].list && r[5].list.length) data.pans    = r[5].list;
+    /* Firestore may still hold the PRE-3.0 pans, which carried a price and
+       the old serving text. Loading those would show customers "Feeds 8–10"
+       on a pan that actually serves 20–25, so the old shape is ignored until
+       the owner re-seeds. A pan with a price on it is the old shape. */
+    if(r[5] && r[5].list && r[5].list.length && !r[5].list.some(function(p){ return p.price != null; }))
+      data.pans = r[5].list;
     if(r[6] && r[6].list && r[6].list.length) data.items   = r[6].list;
     if(r[7] && r[7].list)                     data.bottles = r[7].list;
     if(r[8] && r[8].list && r[8].list.length) data.cats    = r[8].list;
