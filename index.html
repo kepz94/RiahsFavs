@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   Riah's Fav's — public site — Version 3.0
+   Riah's Fav's — public site — Version 3.1
    Palette pulled straight off the logo:
      gold #F7A81B → orange #F26522 → red #E01B12  (the wordmark gradient)
      ribbon blue #1B4FA8 · plumeria cream #FFF3D6
@@ -327,13 +327,18 @@ input,select,textarea{font-size:var(--t-control)}
 @media(max-width:380px){ .mrow{grid-template-columns:1fr 62px 62px;font-size:.85rem} }
 
 /* ===== ORDER BUILDER ===== */
-.jumpbar{display:flex;gap:7px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 10px;
-  position:sticky;top:0;z-index:4;background:var(--ink);scrollbar-width:none}
+/* Sticks BELOW the sheet header, not at 0 — at 0 it slid underneath it and
+   read as disappearing. The header's height changes with the notch, so it is
+   measured rather than guessed (--sheetTopH, published by syncSheetChrome). */
+.jumpbar{display:flex;gap:7px;overflow-x:auto;margin:16px -20px 0;padding:10px 20px;
+  position:sticky;top:var(--sheetTopH,61px);z-index:4;background:var(--ink);
+  border-bottom:1px solid var(--line);scrollbar-width:none}
 .jumpbar::-webkit-scrollbar{display:none}
 .jchip{flex:none;background:var(--ink-2);border:1.5px solid var(--line);border-radius:999px;
   padding:8px 14px;font-size:.78rem;font-weight:800;color:var(--cream);white-space:nowrap}
 .jchip:active{border-color:var(--gold)}
-.ocat{margin-top:22px;scroll-margin-top:60px}
+/* Clear the header AND the jump bar when a chip scrolls to a category. */
+.ocat{margin-top:22px;scroll-margin-top:var(--sheetChromeH,112px)}
 .ocat-h{font-family:'Archivo Black',sans-serif;font-size:.95rem;color:var(--gold);margin-bottom:10px}
 .oitem{background:var(--ink-2);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
 .oitem-n{font-weight:800;font-size:.98rem;margin-bottom:4px}
@@ -653,8 +658,8 @@ body.on-order-step .cartbar{display:block}
 </div>
 
 <script>
-/* ================= Riah's Fav's — live site · Version 3.0 ================= */
-var RF_VERSION = '3.0';
+/* ================= Riah's Fav's — live site · Version 3.1 ================= */
+var RF_VERSION = '3.1';
 var dynImport = new Function('u','return import(u)');
 
 /* ---------------------------------------------------------------
@@ -958,7 +963,7 @@ function renderMenuPublic(){
   var bl=document.getElementById('bottleList'); bl.innerHTML='';
   bottles.forEach(function(b){
     var el=document.createElement('span'); el.className='chip';
-    el.innerHTML=escH(b.label)+'<span class="meta">'+money(b.price)+
+    el.innerHTML=escH(b.label)+'<span class="meta">'+money2(b.price)+
       (data.bottleNote?' · '+escH(data.bottleNote):'')+'</span>';
     bl.appendChild(el);
   });
@@ -1326,8 +1331,10 @@ function renderOrderBuilder(){
     b.textContent=(c.icon?c.icon+' ':'')+c.label
       .replace(' & Island Favorites','').replace(' & Salads','').replace('Signature ','');
     b.onclick=function(){
-      var t=document.getElementById('ocat-'+c.id);
-      if(t) document.getElementById('sheet').scrollTo({top:t.offsetTop-70,behavior:'smooth'});
+      var t=document.getElementById('ocat-'+c.id); if(!t) return;
+      var sheet=document.getElementById('sheet');
+      var chrome=parseFloat(getComputedStyle(sheet).getPropertyValue('--sheetChromeH'))||112;
+      sheet.scrollTo({ top:Math.max(0, t.offsetTop-chrome-8), behavior:'smooth' });
     };
     jump.appendChild(b);
   });
@@ -1355,12 +1362,13 @@ function renderOrderBuilder(){
     bbox.innerHTML='<div class="ocat-h">🫙 Bottled sauces'+(data.bottleNote?' · '+escH(data.bottleNote):'')+'</div>';
     var card=document.createElement('div'); card.className='oitem';
     bottles.forEach(function(b){
-      card.appendChild(stepperRow(b.label, money(b.price), b.id, order.bottleQty, afterCartChange));
+      card.appendChild(stepperRow(b.label, money2(b.price), b.id, order.bottleQty, afterCartChange));
     });
     bbox.appendChild(card);
     host.appendChild(bbox);
   }
   afterCartChange();
+  requestAnimationFrame(syncSheetChrome);
 }
 
 function renderServices(){
@@ -1409,6 +1417,9 @@ function money(n){
   var v=Math.round((n||0)*100)/100, cents=Math.abs(v%1)>0.001;
   return '$'+v.toLocaleString('en-US',{minimumFractionDigits:cents?2:0,maximumFractionDigits:2});
 }
+/* Bottled sauces print as $8.00 / $8.50 on the card — a price list reads wrong
+   when one row shows cents and its neighbour doesn't. */
+function money2(n){ return '$'+(Math.round((n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
 /* Every priced thing in the order, as one flat list of lines. The summary,
    the running total and the submitted request all read from this, so the
@@ -1472,7 +1483,22 @@ function renderOccasions(){
 }
 
 /* ================= nav ================= */
-function openSheet(){ document.body.classList.add('sheet-open'); }
+/* The jump bar docks under the sheet header, and category jumps have to clear
+   both. Publish what this screen actually renders rather than assume a number:
+   the header grows by the safe-area inset on a notched phone. */
+function syncSheetChrome(){
+  var sheet=document.getElementById('sheet'), top=document.querySelector('.sheet-top');
+  if(!sheet||!top) return;
+  var h=Math.round(top.getBoundingClientRect().height);
+  sheet.style.setProperty('--sheetTopH', h+'px');
+  var bar=document.getElementById('catJump');
+  var bh=(bar && bar.offsetParent!==null) ? Math.round(bar.getBoundingClientRect().height) : 0;
+  sheet.style.setProperty('--sheetChromeH', (h+bh)+'px');
+}
+function openSheet(){
+  document.body.classList.add('sheet-open');
+  requestAnimationFrame(syncSheetChrome);
+}
 function closeSheet(){ document.body.classList.remove('sheet-open'); setTimeout(function(){ goStep(1); },360); }
 function goStep(n){
   for(var i=1;i<=4;i++){ var el=document.getElementById('step'+i); if(el) el.classList.toggle('on', i===n); }
@@ -1480,6 +1506,7 @@ function goStep(n){
   document.getElementById('progTxt').textContent=n+' / 4';
   document.getElementById('sheet').scrollTop=0;
   document.body.classList.toggle('on-order-step', n===2);
+  requestAnimationFrame(syncSheetChrome);
   if(n===2||n===3) refreshEst();
 }
 
@@ -1616,6 +1643,8 @@ function celebrate(){
 }
 addEventListener('resize',function(){ if(_cR) _cSize(); });
 addEventListener('keydown',function(e){ if(e.key==='Escape') closeLightbox(); });
+addEventListener('resize',function(){ if(document.body.classList.contains('sheet-open')) syncSheetChrome(); });
+addEventListener('orientationchange',function(){ setTimeout(syncSheetChrome,250); });
 </script>
 </body>
 </html>
